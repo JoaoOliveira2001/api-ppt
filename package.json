@@ -1,0 +1,13 @@
+{
+  "name": "api-ppt",
+  "version": "1.0.0",
+  "description": "API em Node.js que recebe um arquivo Excel em base64, extrai a aba \"ppt\" e retorna os dados em JSON.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "xlsx": "^0.18.5"
+  }
+}
