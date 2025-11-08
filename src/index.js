@@ -224,6 +224,16 @@ app.post('/extract-ppt', (req, res) => {
 
     const sheet = workbook.Sheets[sheetName];
 
+    // Buscar o nome na aba "Calc Proposta", célula B3
+    const calcPropostaSheetName = workbook.SheetNames.find(
+      (name) => typeof name === 'string' && name.toLowerCase() === 'calc proposta'
+    );
+    let nome = null;
+    if (calcPropostaSheetName) {
+      const calcPropostaSheet = workbook.Sheets[calcPropostaSheetName];
+      nome = toStringValue(getCellValue(calcPropostaSheet, 'B3'));
+    }
+
     const cabecalhoFatura = buildCabecalhoFatura(sheet);
     const consumoMensal = parseConsumoMensal(sheet);
     const bandeiras = buildBandeiras(sheet);
@@ -233,7 +243,7 @@ app.post('/extract-ppt', (req, res) => {
       pages: [
         {
           pageId: 'P1',
-          nome: null,
+          nome,
         },
         {
           pageId: 'P4',
